@@ -1,8 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Facebook,
+  Mail,
+  ArrowLeft,
+  ArrowRight,
+  KeyRound,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 export default function AuthPage() {
   const [email, setEmail] = useState("");
@@ -26,7 +38,7 @@ export default function AuthPage() {
       } else {
         setStep("otp");
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred");
     } finally {
       setLoading(false);
@@ -47,7 +59,7 @@ export default function AuthPage() {
       } else {
         router.push("/");
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred");
     } finally {
       setLoading(false);
@@ -62,103 +74,276 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">
-            Sign in to your account
-          </h2>
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background px-4 py-12">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-grid opacity-30" />
+      <div
+        className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[120px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(124,58,237,0.4) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[120px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(6,214,160,0.3) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Back to home */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="fixed top-6 left-6 z-50"
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+        >
+          <ArrowLeft
+            size={16}
+            className="transition-transform group-hover:-translate-x-1"
+          />
+          Back
+        </Link>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md relative z-10"
+      >
+        {/* Logo */}
+        <div className="flex justify-center mb-8">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center text-white shadow-lg shadow-primary/25">
+              <Facebook size={20} fill="currentColor" />
+            </div>
+            <span className="font-bold text-xl tracking-tight">
+              FB Automator
+            </span>
+          </Link>
         </div>
 
-        <div className="mt-8 space-y-6">
-          {step === "email" ? (
-            <form className="space-y-6" onSubmit={handleSendOtp}>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                  Email address
-                </label>
-                <div className="mt-1">
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm text-black"
-                  />
+        {/* Card */}
+        <div className="glass-card rounded-2xl p-8 shadow-2xl shadow-black/30">
+          {/* Header */}
+          <AnimatePresence mode="wait">
+            {step === "email" ? (
+              <motion.div
+                key="email-header"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="text-center mb-8"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4 ring-1 ring-primary/20">
+                  <Mail size={24} className="text-primary" />
                 </div>
-              </div>
+                <h1 className="text-2xl font-bold mb-2">Welcome back</h1>
+                <p className="text-sm text-muted-foreground">
+                  Sign in to manage your Facebook automations
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="otp-header"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="text-center mb-8"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4 ring-1 ring-accent/20">
+                  <KeyRound size={24} className="text-accent" />
+                </div>
+                <h1 className="text-2xl font-bold mb-2">Check your email</h1>
+                <p className="text-sm text-muted-foreground">
+                  We sent a code to{" "}
+                  <span className="text-foreground font-medium">{email}</span>
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-              {error && <p className="text-red-500 text-sm">{error}</p>}
+          {/* Forms */}
+          <AnimatePresence mode="wait">
+            {step === "email" ? (
+              <motion.form
+                key="email-form"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-4"
+                onSubmit={handleSendOtp}
+              >
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-muted-foreground mb-2"
+                  >
+                    Email address
+                  </label>
+                  <div className="relative">
+                    <Mail
+                      size={16}
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full h-12 pl-10 pr-4 rounded-xl bg-background border border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
+                    />
+                  </div>
+                </div>
 
-              <div>
+                {error && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-sm text-rose-400 bg-rose-500/10 px-3 py-2 rounded-lg"
+                  >
+                    {error}
+                  </motion.p>
+                )}
+
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50"
+                  className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary/25"
                 >
-                  {loading ? "Sending OTP..." : "Send OTP"}
+                  {loading ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      Sending code...
+                    </>
+                  ) : (
+                    <>
+                      Continue with Email
+                      <ArrowRight size={16} />
+                    </>
+                  )}
                 </button>
-              </div>
-            </form>
-          ) : (
-            <form className="space-y-6" onSubmit={handleVerifyOtp}>
-              <div>
-                <label htmlFor="otp" className="block text-sm font-medium text-gray-700">
-                  Enter OTP
-                </label>
-                <div className="mt-1">
-                  <input
-                    id="otp"
-                    name="otp"
-                    type="text"
-                    required
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
-                    className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm text-black"
-                  />
+              </motion.form>
+            ) : (
+              <motion.form
+                key="otp-form"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-4"
+                onSubmit={handleVerifyOtp}
+              >
+                <div>
+                  <label
+                    htmlFor="otp"
+                    className="block text-sm font-medium text-muted-foreground mb-2"
+                  >
+                    Verification code
+                  </label>
+                  <div className="relative">
+                    <KeyRound
+                      size={16}
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <input
+                      id="otp"
+                      name="otp"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      required
+                      value={otp}
+                      onChange={(e) => setOtp(e.target.value)}
+                      placeholder="Enter 6-digit code"
+                      className="w-full h-12 pl-10 pr-4 rounded-xl bg-background border border-white/10 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/50 transition-all text-sm tracking-widest font-mono"
+                    />
+                  </div>
                 </div>
-                <p className="mt-2 text-sm text-gray-500">
-                  OTP sent to {email}.{" "}
+
+                <div className="flex items-center justify-between text-sm">
                   <button
                     type="button"
-                    onClick={() => setStep("email")}
-                    className="font-medium text-indigo-600 hover:text-indigo-500"
+                    onClick={() => {
+                      setStep("email");
+                      setOtp("");
+                      setError("");
+                    }}
+                    className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 cursor-pointer"
                   >
+                    <ArrowLeft size={14} />
                     Change email
                   </button>
-                </p>
-              </div>
+                  <button
+                    type="button"
+                    onClick={handleSendOtp}
+                    disabled={loading}
+                    className="text-primary hover:text-primary/80 transition-colors font-medium cursor-pointer disabled:opacity-50"
+                  >
+                    Resend code
+                  </button>
+                </div>
 
-              {error && <p className="text-red-500 text-sm">{error}</p>}
+                {error && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-sm text-rose-400 bg-rose-500/10 px-3 py-2 rounded-lg"
+                  >
+                    {error}
+                  </motion.p>
+                )}
 
-              <div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50"
+                  className="w-full h-12 rounded-xl bg-accent text-accent-foreground font-semibold text-sm hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-accent/25"
                 >
-                  {loading ? "Verifying..." : "Verify OTP"}
+                  {loading ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      Verifying...
+                    </>
+                  ) : (
+                    <>
+                      Verify & Sign In
+                      <ArrowRight size={16} />
+                    </>
+                  )}
                 </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
+
+          {/* Divider */}
+          {step === "email" && (
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-white/[0.06]" />
               </div>
-            </form>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-[rgba(22,24,42,0.5)] px-3 text-muted-foreground">
+                  or
+                </span>
+              </div>
+            </div>
           )}
 
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300" />
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="bg-gray-50 px-2 text-gray-500">Or continue with</span>
-            </div>
-          </div>
-
-          <div>
+          {/* Google Sign In */}
+          {step === "email" && (
             <button
               onClick={handleGoogleSignIn}
-              className="flex w-full justify-center items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              className="w-full h-12 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-foreground font-medium text-sm transition-all flex items-center justify-center gap-3 cursor-pointer"
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24">
                 <path
@@ -178,11 +363,46 @@ export default function AuthPage() {
                   fill="#EA4335"
                 />
               </svg>
-              Google
+              Continue with Google
             </button>
-          </div>
+          )}
         </div>
-      </div>
+
+        {/* Trust badges */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="flex items-center justify-center gap-6 mt-8 text-xs text-muted-foreground"
+        >
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck size={14} className="text-accent" />
+            Privacy first
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Sparkles size={14} className="text-primary" />
+            No credit card
+          </span>
+        </motion.div>
+
+        {/* Footer */}
+        <p className="text-center text-xs text-muted-foreground/60 mt-6">
+          By continuing, you agree to our{" "}
+          <Link
+            href="#"
+            className="text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
+          >
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="#"
+            className="text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
+          >
+            Privacy Policy
+          </Link>
+        </p>
+      </motion.div>
     </div>
   );
 }

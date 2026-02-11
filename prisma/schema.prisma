@@ -8,15 +8,16 @@ datasource db {
 }
 
 model User {
-  id            String    @id
+  id            String        @id
   name          String
   email         String
-  emailVerified Boolean   @default(false)
+  emailVerified Boolean       @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
   sessions      Session[]
   accounts      Account[]
+  activityLogs  ActivityLog[]
 
   @@unique([email])
   @@map("user")
@@ -68,4 +69,21 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action     String // e.g. "DELETE_ACTIVITY", "UNLIKE_PAGE", "FETCH_ACTIVITY", "FETCH_LIKED_PAGES", "LOGIN", "LOGOUT"
+  status     String   @default("success") // "success" | "failed"
+  detail     String? // optional JSON or text with extra context
+  targetId   String? // optional: the FB entity id acted upon
+  targetName String? // optional: human-readable name of the target
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("activity_log")
 }

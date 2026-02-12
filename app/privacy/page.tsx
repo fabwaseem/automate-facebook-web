@@ -199,10 +199,10 @@ export default function PrivacyPolicyPage() {
                 If you have any questions about this Privacy Policy, please
                 contact us at{" "}
                 <a
-                  href="mailto:support@fatomate.com"
+                  href="mailto:waseemaofficial@gmail.com"
                   className="text-primary hover:text-primary/80 transition-colors underline underline-offset-2"
                 >
-                  support@fatomate.com
+                  waseemaofficial@gmail.com
                 </a>
                 .
               </p>

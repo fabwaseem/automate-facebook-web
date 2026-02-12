@@ -17,12 +17,16 @@ export const metadata: Metadata = {
   title: "Fatomate — Automate Your Facebook in Seconds",
   description:
     "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension that runs locally.",
-  metadataBase: new URL("https://fatomate.vercel.app"),
+  metadataBase: new URL(
+    process.env.BETTER_AUTH_URL || "https://fatomate-production.up.railway.app",
+  ),
   openGraph: {
     title: "Fatomate — Automate Your Facebook in Seconds",
     description:
       "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension.",
-    url: "https://fatomate.vercel.app",
+    url:
+      process.env.BETTER_AUTH_URL ||
+      "https://fatomate-production.up.railway.app",
     siteName: "Fatomate",
     type: "website",
     images: [

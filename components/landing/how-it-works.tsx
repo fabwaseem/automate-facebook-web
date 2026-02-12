@@ -19,10 +19,10 @@ const steps = [
     number: "01",
     title: "Install the Extension",
     description:
-      "Add FB Automator to Chrome in one click from the Web Store. No account needed.",
-    color: "text-blue-400",
-    bgColor: "bg-blue-500/10",
-    borderColor: "border-blue-500/20",
+      "Add Fatomate to Chrome in one click from the Web Store. No account needed.",
+    color: "text-[#1e85ff]",
+    bgColor: "bg-[#1e85ff]/10",
+    borderColor: "border-[#1e85ff]/20",
   },
   {
     icon: Fingerprint,
@@ -30,9 +30,9 @@ const steps = [
     title: "Connect Securely",
     description:
       "The extension syncs with your active Facebook session. No passwords stored.",
-    color: "text-violet-400",
-    bgColor: "bg-violet-500/10",
-    borderColor: "border-violet-500/20",
+    color: "text-[#56a4ff]",
+    bgColor: "bg-[#56a4ff]/10",
+    borderColor: "border-[#56a4ff]/20",
   },
   {
     icon: MousePointerClick,
@@ -40,9 +40,9 @@ const steps = [
     title: "Pick Your Tools",
     description:
       "Choose from page unliker, group leaver, activity cleaner, and more.",
-    color: "text-emerald-400",
-    bgColor: "bg-emerald-500/10",
-    borderColor: "border-emerald-500/20",
+    color: "text-[#95c5ff]",
+    bgColor: "bg-[#95c5ff]/10",
+    borderColor: "border-[#95c5ff]/20",
   },
   {
     icon: Rocket,
@@ -50,9 +50,9 @@ const steps = [
     title: "Watch the Magic",
     description:
       "Sit back as automation runs safely in the background with real-time progress.",
-    color: "text-amber-400",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/20",
+    color: "text-[#cce3ff]",
+    bgColor: "bg-[#cce3ff]/10",
+    borderColor: "border-[#cce3ff]/20",
   },
 ];
 
@@ -187,7 +187,7 @@ export function HowItWorks() {
                     </div>
                   </div>
                 </div>
-                <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium">
+                <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
                   Running
                 </div>
               </div>
@@ -206,7 +206,7 @@ export function HowItWorks() {
                     {task.status === "done" ? (
                       <CheckCircle2
                         size={16}
-                        className="text-emerald-400 shrink-0"
+                        className="text-accent shrink-0"
                       />
                     ) : task.status === "running" ? (
                       <motion.div

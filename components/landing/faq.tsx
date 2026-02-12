@@ -60,7 +60,7 @@ export function FAQ() {
             Got <span className="gradient-text">questions?</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto">
-            Everything you need to know about FB Automator.
+            Everything you need to know about Fatomate.
           </p>
         </motion.div>
 

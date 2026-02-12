@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { UserButton } from "@/components/ui/user-button";
-import { Facebook, Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 
 const navLinks = [
   { href: "#features", label: "Features" },
   { href: "#how-it-works", label: "How it Works" },
-  { href: "#pricing", label: "Pricing" },
+  // { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -48,7 +48,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-all duration-500",
           scrolled
-            ? "bg-[rgba(12,13,20,0.8)] border-b border-white/[0.06] shadow-lg shadow-black/30"
+            ? "bg-[rgba(10,22,40,0.8)] border-b border-white/[0.06] shadow-lg shadow-black/30"
             : "bg-transparent border-b border-transparent",
         )}
       >
@@ -56,12 +56,12 @@ export function Navbar() {
           <div className="flex items-center justify-between h-16 sm:h-18">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center text-white shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-110">
-                <Facebook size={18} fill="currentColor" />
-              </div>
-              <span className="font-bold text-lg tracking-tight">
-                FB Automator
-              </span>
+              <img
+                src="/logo.png"
+                alt="Fatomate"
+                className="w-9 h-9 rounded-xl transition-transform duration-300 group-hover:scale-110"
+              />
+              <span className="font-bold text-lg tracking-tight">Fatomate</span>
             </Link>
 
             {/* Desktop Menu */}
@@ -94,13 +94,16 @@ export function Navbar() {
                       Log in
                     </Button>
                   </Link>
-                  <Link href="/auth">
+                  <Link
+                    href={process.env.EXTENSION_LINK || "#"}
+                    target="_blank"
+                  >
                     <Button
                       size="sm"
                       variant="glow"
                       className="gap-1.5 cursor-pointer"
                     >
-                      Get Started
+                      Get Extension
                       <ChevronRight size={14} />
                     </Button>
                   </Link>

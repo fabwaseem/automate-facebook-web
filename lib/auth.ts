@@ -7,18 +7,18 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
-  plugins: [
-    emailOTP({
-      async sendVerificationOTP({ email, otp, type }) {
-        if (type === "sign-in") {
-          console.log({
-            email,
-            otp,
-          });
-        }
-      },
-    }),
-  ],
+  // plugins: [
+  //   emailOTP({
+  //     async sendVerificationOTP({ email, otp, type }) {
+  //       if (type === "sign-in") {
+  //         console.log({
+  //           email,
+  //           otp,
+  //         });
+  //       }
+  //     },
+  //   }),
+  // ],
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID || "",

@@ -14,9 +14,37 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FB Automator - Automate Your Facebook in Seconds",
+  title: "Fatomate — Automate Your Facebook in Seconds",
   description:
-    "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension.",
+    "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension that runs locally.",
+  metadataBase: new URL("https://fatomate.vercel.app"),
+  openGraph: {
+    title: "Fatomate — Automate Your Facebook in Seconds",
+    description:
+      "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension.",
+    url: "https://fatomate.vercel.app",
+    siteName: "Fatomate",
+    type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 500,
+        height: 500,
+        alt: "Fatomate Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fatomate — Automate Your Facebook in Seconds",
+    description:
+      "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot.",
+    images: ["/logo.png"],
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

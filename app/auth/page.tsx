@@ -1,20 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, KeyRound, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
-import {
-  Facebook,
-  Mail,
-  ArrowLeft,
-  ArrowRight,
-  KeyRound,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function AuthPage() {
   const [email, setEmail] = useState("");
@@ -24,47 +15,47 @@ export default function AuthPage() {
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const handleSendOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-      const res = await authClient.emailOtp.sendVerificationOtp({
-        email,
-        type: "sign-in",
-      });
-      if (res.error) {
-        setError(res.error.message || "Failed to send OTP");
-      } else {
-        setStep("otp");
-      }
-    } catch {
-      setError("An unexpected error occurred");
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const handleSendOtp = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+  //   setError("");
+  //   try {
+  //     const res = await authClient.emailOtp.sendVerificationOtp({
+  //       email,
+  //       type: "sign-in",
+  //     });
+  //     if (res.error) {
+  //       setError(res.error.message || "Failed to send OTP");
+  //     } else {
+  //       setStep("otp");
+  //     }
+  //   } catch {
+  //     setError("An unexpected error occurred");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-      const res = await authClient.signIn.emailOtp({
-        email,
-        otp,
-      });
-      if (res.error) {
-        setError(res.error.message || "Invalid OTP");
-      } else {
-        router.push("/");
-      }
-    } catch {
-      setError("An unexpected error occurred");
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const handleVerifyOtp = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+  //   setError("");
+  //   try {
+  //     const res = await authClient.signIn.emailOtp({
+  //       email,
+  //       otp,
+  //     });
+  //     if (res.error) {
+  //       setError(res.error.message || "Invalid OTP");
+  //     } else {
+  //       router.push("/");
+  //     }
+  //   } catch {
+  //     setError("An unexpected error occurred");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   const handleGoogleSignIn = async () => {
     await authClient.signIn.social({
@@ -78,17 +69,17 @@ export default function AuthPage() {
       {/* Background effects */}
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div
-        className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[120px]"
+        className="absolute top-[-20%] left-[-10%] w-125 h-125 rounded-full opacity-20 blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(124,58,237,0.4) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(30,133,255,0.4) 0%, transparent 70%)",
         }}
       />
       <div
         className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(6,214,160,0.3) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(86,164,255,0.3) 0%, transparent 70%)",
         }}
       />
 
@@ -119,12 +110,12 @@ export default function AuthPage() {
         {/* Logo */}
         <div className="flex justify-center mb-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center text-white shadow-lg shadow-primary/25">
-              <Facebook size={20} fill="currentColor" />
-            </div>
-            <span className="font-bold text-xl tracking-tight">
-              FB Automator
-            </span>
+            <img
+              src="/logo.png"
+              alt="Fatomate"
+              className="w-10 h-10 rounded-xl shadow-lg shadow-primary/25"
+            />
+            <span className="font-bold text-xl tracking-tight">Fatomate</span>
           </Link>
         </div>
 
@@ -169,7 +160,7 @@ export default function AuthPage() {
           </AnimatePresence>
 
           {/* Forms */}
-          <AnimatePresence mode="wait">
+          {/* <AnimatePresence mode="wait">
             {step === "email" ? (
               <motion.form
                 key="email-form"
@@ -210,7 +201,7 @@ export default function AuthPage() {
                   <motion.p
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-sm text-rose-400 bg-rose-500/10 px-3 py-2 rounded-lg"
+                    className="text-sm text-red-400 bg-red-500/10 px-3 py-2 rounded-lg"
                   >
                     {error}
                   </motion.p>
@@ -298,7 +289,7 @@ export default function AuthPage() {
                   <motion.p
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-sm text-rose-400 bg-rose-500/10 px-3 py-2 rounded-lg"
+                    className="text-sm text-red-400 bg-red-500/10 px-3 py-2 rounded-lg"
                   >
                     {error}
                   </motion.p>
@@ -323,21 +314,21 @@ export default function AuthPage() {
                 </button>
               </motion.form>
             )}
-          </AnimatePresence>
+          </AnimatePresence> */}
 
           {/* Divider */}
-          {step === "email" && (
+          {/* {step === "email" && (
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-white/[0.06]" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[rgba(22,24,42,0.5)] px-3 text-muted-foreground">
+                <span className="bg-[rgba(17,29,51,0.5)] px-3 text-muted-foreground">
                   or
                 </span>
               </div>
             </div>
-          )}
+          )} */}
 
           {/* Google Sign In */}
           {step === "email" && (
@@ -389,14 +380,14 @@ export default function AuthPage() {
         <p className="text-center text-xs text-muted-foreground/60 mt-6">
           By continuing, you agree to our{" "}
           <Link
-            href="#"
+            href="/terms"
             className="text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
           >
             Terms
           </Link>{" "}
           and{" "}
           <Link
-            href="#"
+            href="/privacy"
             className="text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
           >
             Privacy Policy

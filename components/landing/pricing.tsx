@@ -13,8 +13,8 @@ const plans = [
     price: { monthly: "$0", yearly: "$0" },
     period: "forever",
     icon: Zap,
-    color: "text-emerald-400",
-    bgColor: "bg-emerald-500/10",
+    color: "text-[#95c5ff]",
+    bgColor: "bg-[#95c5ff]/10",
     borderColor: "border-white/5",
     features: [
       "Unlike up to 50 pages/day",
@@ -133,7 +133,7 @@ export function Pricing() {
               <motion.span
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium"
+                className="px-2.5 py-0.5 rounded-full bg-accent/10 text-accent text-xs font-medium"
               >
                 Save 27%
               </motion.span>

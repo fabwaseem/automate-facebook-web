@@ -91,10 +91,10 @@ export function UserButton() {
             </div>
           )}
           {/* Online indicator */}
-          <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-background" />
+          <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-accent border-2 border-background" />
         </div>
         <span className="text-sm font-medium hidden lg:inline-block max-w-[120px] truncate">
-          {session.user.name}
+          {session.user.name.split(" ")[0]}
         </span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
@@ -141,7 +141,7 @@ export function UserButton() {
             </div>
 
             {/* Menu items */}
-            <div className="p-1.5">
+            {/* <div className="p-1.5">
               {menuItems.map((item, i) => {
                 const Icon = item.icon;
                 return (
@@ -155,13 +155,13 @@ export function UserButton() {
                   </button>
                 );
               })}
-            </div>
+            </div> */}
 
             {/* Logout */}
             <div className="p-1.5 border-t border-white/5">
               <button
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
               >
                 <LogOut size={16} />
                 Sign Out

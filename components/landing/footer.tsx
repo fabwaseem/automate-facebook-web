@@ -3,22 +3,16 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import {
-  Facebook,
-  Twitter,
-  Github,
-  ArrowRight,
-  Mail,
-  Heart,
-} from "lucide-react";
+import { Twitter, Github, ArrowRight, Mail, Heart } from "lucide-react";
 
 const footerLinks = {
   product: [
     { label: "Features", href: "#features" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Changelog", href: "#" },
-    { label: "Roadmap", href: "#" },
-    { label: "Download", href: "#" },
+    { label: "How it Works", href: "#how-it-works" },
+    // { label: "Pricing", href: "#pricing" },
+    // { label: "Changelog", href: "#" },
+    // { label: "Roadmap", href: "#" },
+    { label: "Download", href: process.env.EXTENSION_LINK || "#" },
   ],
   support: [
     { label: "Help Center", href: "#" },
@@ -27,10 +21,10 @@ const footerLinks = {
     { label: "Status Page", href: "#" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy", href: "#" },
-    { label: "Contact Us", href: "#" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookies" },
+    // { label: "Contact Us", href: "#" },
   ],
 };
 
@@ -54,7 +48,7 @@ export function Footer() {
             className="relative max-w-4xl mx-auto text-center"
           >
             {/* Background glow */}
-            <div className="absolute inset-0 bg-linear-to-r from-primary/10 via-accent/10 to-pink-500/10 blur-3xl rounded-full opacity-40" />
+            <div className="absolute inset-0 bg-linear-to-r from-primary/10 via-accent/10 to-primary/10 blur-3xl rounded-full opacity-40" />
 
             <div className="relative glass rounded-3xl border border-white/10 p-8 sm:p-12 md:p-16">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
@@ -62,17 +56,17 @@ export function Footer() {
                 Facebook?
               </h2>
               <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto mb-8">
-                Join 50,000+ users who saved hours of manual work. Start free,
-                no credit card required.
+                Join thousands of users who saved hours of manual work. Start
+                free, no credit card required.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link href="/auth">
+                <Link href={process.env.EXTENSION_LINK || "#"} target="_blank">
                   <Button
                     variant="glow"
                     size="lg"
                     className="h-12 px-8 gap-2 cursor-pointer"
                   >
-                    Get Started Free <ArrowRight size={16} />
+                    Get Extension <ArrowRight size={16} />
                   </Button>
                 </Link>
               </div>
@@ -88,16 +82,18 @@ export function Footer() {
             {/* Brand */}
             <div className="col-span-2">
               <Link href="/" className="flex items-center gap-2.5 mb-4">
-                <div className="w-9 h-9 rounded-xl bg-linear-to-br from-primary to-accent flex items-center justify-center text-white">
-                  <Facebook size={18} fill="currentColor" />
-                </div>
-                <span className="font-bold text-lg">FB Automator</span>
+                <img
+                  src="/logo.png"
+                  alt="Fatomate"
+                  className="w-9 h-9 rounded-xl"
+                />
+                <span className="font-bold text-lg">Fatomate</span>
               </Link>
               <p className="text-sm text-muted-foreground max-w-xs mb-6 leading-relaxed">
-                The smartest way to manage your Facebook account.
-                Privacy-focused, secure, and efficient automation tools.
+                The smartest way to manage your Facebook account. Privacy-first
+                automation that runs entirely in your browser.
               </p>
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -111,7 +107,7 @@ export function Footer() {
                     </Link>
                   );
                 })}
-              </div>
+              </div> */}
             </div>
 
             {/* Product */}
@@ -169,10 +165,10 @@ export function Footer() {
           {/* Bottom bar */}
           <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} FB Automator. All rights reserved.
+              © {new Date().getFullYear()} Fatomate. All rights reserved.
             </p>
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              Made with <Heart size={12} className="text-rose-400" /> for a
+              Made with <Heart size={12} className="text-primary" /> for a
               cleaner social experience
             </p>
           </div>

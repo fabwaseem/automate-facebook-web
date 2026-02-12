@@ -122,7 +122,7 @@ export function Hero() {
         className="absolute w-150 h-150 rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(30,133,255,0.15) 0%, transparent 70%)",
           left: "30%",
           top: "10%",
         }}
@@ -136,7 +136,7 @@ export function Hero() {
         className="absolute w-125 h-125 rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(86,164,255,0.1) 0%, transparent 70%)",
           right: "20%",
           top: "30%",
         }}
@@ -150,7 +150,7 @@ export function Hero() {
         className="absolute w-100 h-100 rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(149,197,255,0.12) 0%, transparent 70%)",
           left: "50%",
           bottom: "10%",
         }}
@@ -180,7 +180,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass shimmer-border text-xs sm:text-sm font-medium text-primary mb-8"
           >
             <Sparkles size={14} className="text-accent" />
-            <span>v2.0 — Smarter, Faster, Safer</span>
+            <span>Smarter, Faster, Safer</span>
             <ArrowRight size={14} className="text-muted-foreground" />
           </motion.div>
 
@@ -222,7 +222,11 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 sm:mb-20 px-4"
           >
-            <Link href="/auth" className="w-full sm:w-auto">
+            <Link
+              href={process.env.EXTENSION_LINK || "#"}
+              target="_blank"
+              className="w-full sm:w-auto"
+            >
               <Button
                 size="lg"
                 variant="glow"
@@ -258,7 +262,7 @@ export function Hero() {
             className="relative max-w-4xl mx-auto"
           >
             {/* Glow behind card */}
-            <div className="absolute -inset-4 bg-linear-to-r from-primary/20 via-accent/10 to-pink-500/20 rounded-2xl blur-3xl opacity-50" />
+            <div className="absolute -inset-4 bg-linear-to-r from-primary/20 via-accent/10 to-primary/20 rounded-2xl blur-3xl opacity-50" />
 
             <div className="relative glass rounded-2xl border border-white/10 p-1.5 sm:p-2 shadow-2xl shadow-primary/10">
               <div className="bg-secondary/80 rounded-xl overflow-hidden aspect-video relative">
@@ -266,12 +270,12 @@ export function Hero() {
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
                   <div className="flex gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/60" />
+                    <div className="w-3 h-3 rounded-full bg-accent/60" />
+                    <div className="w-3 h-3 rounded-full bg-primary/60" />
                   </div>
                   <div className="flex-1 flex justify-center">
                     <div className="h-6 w-48 sm:w-64 bg-white/5 rounded-md flex items-center justify-center text-xs text-muted-foreground">
-                      fb-automator.app
+                      fatomate.vercel.app
                     </div>
                   </div>
                 </div>
@@ -317,14 +321,14 @@ export function Hero() {
                     }}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent">
                         <ShieldCheck size={14} />
                       </div>
                       <div className="text-left">
                         <div className="text-[10px] sm:text-xs text-muted-foreground">
                           Privacy
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-emerald-400">
+                        <div className="text-xs sm:text-sm font-semibold text-accent">
                           Protected
                         </div>
                       </div>
@@ -342,14 +346,14 @@ export function Hero() {
                     }}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
                         <TrendingUp size={14} />
                       </div>
                       <div className="text-left">
                         <div className="text-[10px] sm:text-xs text-muted-foreground">
                           Pages Cleaned
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-blue-400">
+                        <div className="text-xs sm:text-sm font-semibold text-primary">
                           97 / 142
                         </div>
                       </div>

@@ -140,25 +140,6 @@ export function HowItWorks() {
                 </motion.div>
               );
             })}
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="pl-4 sm:pl-5 pt-2"
-            >
-              <Link href="/auth">
-                <Button
-                  variant="glow"
-                  size="lg"
-                  className="h-12 px-8 gap-2 cursor-pointer"
-                >
-                  Start Automating Now
-                  <ArrowRight size={16} />
-                </Button>
-              </Link>
-            </motion.div>
           </div>
 
           {/* Live preview mockup */}

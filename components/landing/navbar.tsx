@@ -38,7 +38,6 @@ export function Navbar() {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
-
   return (
     <>
       <motion.nav
@@ -94,19 +93,14 @@ export function Navbar() {
                       Log in
                     </Button>
                   </Link>
-                  <Link
-                    href={process.env.EXTENSION_LINK || "#"}
-                    target="_blank"
-                  >
-                    <Button
-                      size="sm"
-                      variant="glow"
-                      className="gap-1.5 cursor-pointer"
+                  <Button variant="glow" size="sm" asChild>
+                    <Link
+                      href={process.env.NEXT_PUBLIC_EXTENSION_LINK || "#"}
+                      target="_blank"
                     >
                       Get Extension
-                      <ChevronRight size={14} />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </>
               )}
             </div>
@@ -223,15 +217,14 @@ export function Navbar() {
                         Log in
                       </Button>
                     </Link>
-                    <Link
-                      href="/auth"
-                      className="block"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <Button variant="glow" className="w-full cursor-pointer">
-                        Get Started Free
-                      </Button>
-                    </Link>
+                    <Button variant="glow" size="sm" asChild className="w-full">
+                      <Link
+                        href={process.env.NEXT_PUBLIC_EXTENSION_LINK || "#"}
+                        target="_blank"
+                      >
+                        Get Extension
+                      </Link>
+                    </Button>
                   </>
                 )}
               </div>

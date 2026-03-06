@@ -222,15 +222,15 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 sm:mb-20 px-4"
           >
-            <Link
-              href={process.env.EXTENSION_LINK || "#"}
-              target="_blank"
-              className="w-full sm:w-auto"
+            <Button
+              size="lg"
+              variant="glow"
+              className="h-13 px-8 text-base gap-2.5 w-full sm:w-auto cursor-pointer group"
+              asChild
             >
-              <Button
-                size="lg"
-                variant="glow"
-                className="h-13 px-8 text-base gap-2.5 w-full sm:w-auto cursor-pointer group"
+              <Link
+                href={process.env.NEXT_PUBLIC_EXTENSION_LINK || "#"}
+                target="_blank"
               >
                 <Download size={18} />
                 Install Free Extension
@@ -241,8 +241,8 @@ export function Hero() {
                 >
                   <ArrowRight size={16} />
                 </motion.span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <Link href="#how-it-works" className="w-full sm:w-auto">
               <Button
                 size="lg"

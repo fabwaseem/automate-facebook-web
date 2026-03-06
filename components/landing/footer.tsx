@@ -60,15 +60,14 @@ export function Footer() {
                 free, no credit card required.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link href={process.env.EXTENSION_LINK || "#"} target="_blank">
-                  <Button
-                    variant="glow"
-                    size="lg"
-                    className="h-12 px-8 gap-2 cursor-pointer"
+                <Button variant="glow" asChild>
+                  <Link
+                    href={process.env.NEXT_PUBLIC_EXTENSION_LINK || "#"}
+                    target="_blank"
                   >
                     Get Extension <ArrowRight size={16} />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </motion.div>

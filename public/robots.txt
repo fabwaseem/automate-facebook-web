@@ -1,0 +1,13 @@
+# Fatomate - Facebook Automation Tool
+# https://fatomate-production.up.railway.app
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+# Sitemap
+Sitemap: https://fatomate-production.up.railway.app/sitemap.xml
+
+# Crawl delay (optional, adjust as needed)
+Crawl-delay: 1

@@ -1,6 +1,26 @@
 {
-  "name": "web",
-  "version": "0.1.0",
+  "name": "fatomate-web",
+  "version": "1.0.1",
+  "description": "Fatomate Web Dashboard - Manage your Facebook automation from anywhere",
+  "author": "Waseem Anjum <https://github.com/fabwaseem>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabwaseem/automate-facebook-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fabwaseem/automate-facebook-web/issues"
+  },
+  "homepage": "https://fatomate-production.up.railway.app",
+  "keywords": [
+    "facebook",
+    "automation",
+    "nextjs",
+    "dashboard",
+    "facebook-automation",
+    "privacy",
+    "social-media"
+  ],
   "private": true,
   "scripts": {
     "postinstall": "npx prisma migrate deploy",

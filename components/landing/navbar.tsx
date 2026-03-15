@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { UserButton } from "@/components/ui/user-button";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronRight, Github } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 
@@ -78,6 +78,16 @@ export function Navbar() {
 
             {/* Desktop Auth */}
             <div className="hidden md:flex items-center gap-3">
+              <Link
+                href="https://github.com/fabwaseem/automate-facebook-extension"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-white/5 inline-flex items-center gap-2"
+                title="View on GitHub"
+              >
+                <Github size={18} />
+                <span className="hidden lg:inline">GitHub</span>
+              </Link>
               {isPending ? (
                 <div className="w-9 h-9 bg-muted/20 animate-pulse rounded-full" />
               ) : session ? (
@@ -199,6 +209,16 @@ export function Navbar() {
 
               {/* Auth buttons */}
               <div className="p-4 border-t border-white/5 space-y-2">
+                <Link
+                  href="https://github.com/fabwaseem/automate-facebook-extension"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center gap-2 p-3 rounded-xl text-base font-medium text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all"
+                >
+                  <Github size={18} />
+                  View on GitHub
+                </Link>
                 {session ? (
                   <div onClick={() => setIsOpen(false)}>
                     <UserButton />

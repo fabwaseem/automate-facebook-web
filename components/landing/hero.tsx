@@ -254,6 +254,25 @@ export function Hero() {
             </Link>
           </motion.div>
 
+          {/* Open Source Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-8"
+          >
+            <span>Open Source & Free Forever</span>
+            <span>•</span>
+            <Link
+              href="https://github.com/fabwaseem/automate-facebook-extension"
+              target="_blank"
+              className="text-primary hover:underline inline-flex items-center gap-1"
+            >
+              View on GitHub
+              <ArrowRight size={14} />
+            </Link>
+          </motion.div>
+
           {/* Dashboard Preview */}
           <motion.div
             initial={{ opacity: 0, y: 60, scale: 0.95 }}
@@ -275,7 +294,7 @@ export function Hero() {
                   </div>
                   <div className="flex-1 flex justify-center">
                     <div className="h-6 w-48 sm:w-64 bg-white/5 rounded-md flex items-center justify-center text-xs text-muted-foreground">
-                      fatomate.vercel.app
+                      fatomate-production.up.railway.app
                     </div>
                   </div>
                 </div>

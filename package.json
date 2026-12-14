@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/fabwaseem/automate-facebook-web/issues"
   },
-  "homepage": "https://fatomate-production.up.railway.app",
+  "homepage": "https://fatomate.vercel.app",
   "keywords": [
     "facebook",
     "automation",

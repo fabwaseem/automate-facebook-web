@@ -1,5 +1,5 @@
 # Fatomate - Facebook Automation Tool
-# https://fatomate-production.up.railway.app
+# https://fatomate.vercel.app
 
 User-agent: *
 Allow: /
@@ -7,7 +7,7 @@ Disallow: /api/
 Disallow: /dashboard/
 
 # Sitemap
-Sitemap: https://fatomate-production.up.railway.app/sitemap.xml
+Sitemap: https://fatomate.vercel.app/sitemap.xml
 
 # Crawl delay (optional, adjust as needed)
 Crawl-delay: 1

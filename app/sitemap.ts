@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.BETTER_AUTH_URL || "https://fatomate-production.up.railway.app";
+    process.env.BETTER_AUTH_URL || "https://fatomate.vercel.app";
 
   return [
     {

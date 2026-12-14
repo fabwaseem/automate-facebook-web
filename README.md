@@ -2,7 +2,7 @@
 
 The website and account backend for [Fatomate](https://github.com/fabwaseem/fatomate), the Facebook clean-up browser extension. It serves the marketing site (features, how it works, pricing, FAQ, privacy and terms), handles sign-in with Better Auth, and stores the activity log the extension posts.
 
-Live: https://fatomate-production.up.railway.app
+Live: https://fatomate.vercel.app
 
 ## What it does
 
@@ -36,7 +36,7 @@ npm run dev
 
 ## Deploy
 
-Runs on any Node host with PostgreSQL. The production site runs on Railway. `npm install` runs `prisma migrate deploy` (postinstall), so `DATABASE_URL` must be set at install time.
+Runs on any Node host with PostgreSQL. The production site runs on Vercel with a Neon PostgreSQL database. `npm install` runs `prisma migrate deploy` (postinstall), so `DATABASE_URL` must be set at install time.
 
 ## License
 

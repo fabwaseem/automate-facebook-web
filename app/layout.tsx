@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   creator: "Waseem Anjum",
   publisher: "Fatomate",
   metadataBase: new URL(
-    process.env.BETTER_AUTH_URL || "https://fatomate-production.up.railway.app",
+    process.env.BETTER_AUTH_URL || "https://fatomate.vercel.app",
   ),
   openGraph: {
     title: "Fatomate — Automate Your Facebook in Seconds",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "Clean up liked pages, leave groups, manage friend requests, and delete activity — all on autopilot. Privacy-first browser extension that runs locally.",
     url:
       process.env.BETTER_AUTH_URL ||
-      "https://fatomate-production.up.railway.app",
+      "https://fatomate.vercel.app",
     siteName: "Fatomate",
     type: "website",
     locale: "en_US",

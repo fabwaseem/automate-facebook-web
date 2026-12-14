@@ -41,9 +41,9 @@ export default function Home() {
       "Privacy-First Local Processing",
       "Lightning Fast Automation",
     ],
-    screenshot: "https://fatomate-production.up.railway.app/logo.png",
+    screenshot: "https://fatomate.vercel.app/logo.png",
     softwareVersion: "1.0.1",
-    url: "https://fatomate-production.up.railway.app",
+    url: "https://fatomate.vercel.app",
     downloadUrl:
       "https://chromewebstore.google.com/detail/fatomate/clghabkjkpncdblnobokhhhmfdidigdg",
   };
